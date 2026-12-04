@@ -3,16 +3,16 @@ import db
 import ui
 
 
-class BorBookApp(tk.Tk):
+class ThreadLineApp(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.minsize(1020, 660)
-        self.title("BookMarked — Login Page")
-        self.geometry("1220x760")
+        self.minsize(1040, 670)
+        self.title("ThreadLine — Login Page")
+        self.geometry("1240x770")
         self.configure(bg=ui.WHITE)
 
         self.current_user = None
-        self.data = {"borrowers": [], "assets": [], "records": []}
+        self.data = {"customers": [], "garments": [], "orders": []}
         self._active_view = None
 
         ui.apply_styles(self)
@@ -41,21 +41,21 @@ class BorBookApp(tk.Tk):
 
     def show_auth_screen(self):
         self.current_user = None
-        self.data = {"borrowers": [], "assets": [], "records": []}
-        self.title("BookMarked — Login Page")
+        self.data = {"customers": [], "garments": [], "orders": []}
+        self.title("ThreadLine — Login Page")
         self.configure(bg=ui.WHITE)
         self._set_view(ui.AuthView)
 
     def on_authenticated(self, user):
         self.current_user = user
-        self.title("BookMarked — Borrowing & Return Tracker")
+        self.title("ThreadLine — Clothing Inventory & Sales Tracker")
         self.configure(bg=ui.PAGE_BG)
         self._set_view(ui.DashboardView)
 
-    def refresh_data(self):
+    def refresh_data(self, flash_msg=None, flash_kind="success"):
         if isinstance(self._active_view, ui.DashboardView):
-            self._active_view.refresh_data()
+            self._active_view.refresh_data(flash_msg=flash_msg, flash_kind=flash_kind)
 
 
 if __name__ == "__main__":
-    BorBookApp().mainloop()
+    ThreadLineApp().mainloop()
